@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.27 (TeX Live 2025) (preloaded format=pdflatex 2025.3.22)  30 APR 2025 18:45
+This is pdfTeX, Version 3.141592653-2.6-1.40.27 (TeX Live 2025) (preloaded format=pdflatex 2025.3.22)  30 APR 2025 22:35
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -640,75 +640,329 @@ File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 
 [1
 
-{/usr/local/texlive/2025/texmf-var/fonts/map/pdftex/updmap/pdftex.map}{/usr/local/texlive/2025/texmf-dist/fonts/enc/dvips/cm-super/cm-super-t2b.enc}]) (./src/problem.tex)
+{/usr/local/texlive/2025/texmf-var/fonts/map/pdftex/updmap/pdftex.map}{/usr/local/texlive/2025/texmf-dist/fonts/enc/dvips/cm-super/cm-super-t2b.enc}]) (./src/problem.tex) (./src/src.tex
 
 
 pdfTeX warning (ext4): destination with the same identifier (name{page.1}) has been already used, duplicate ignored
 <to be read again> 
                    \relax 
-l.33 \input{src/problem}
-                         [1] (./src/src.tex
-Overfull \hbox (11.86008pt too wide) in paragraph at lines 2--3
-\T2B/cmr/m/n/12 би-на-цию дво-ич-но-го де-ре-ва по-ис-ка (BST) и би-нар-ной ку-чи. На-зва-ние "Treap"происходит
- []
+l.1 \section
+            {РћРїРёСЃР°РЅРёРµ} [1]
 
-
-
-[2{/usr/local/texlive/2025/texmf-dist/fonts/enc/dvips/cm-super/cm-super-ts1.enc}] (/usr/local/texlive/2025/texmf-dist/tex/latex/listings/lstlang1.sty
-File: lstlang1.sty 2024/09/23 1.10c listings language file
-)
-LaTeX Font Info:    Trying to load font information for T2B+cmtt on input line 33.
+[2]
+LaTeX Font Info:    Trying to load font information for T2B+cmtt on input line 14.
  (/usr/local/texlive/2025/texmf-dist/tex/latex/cyrillic/t2bcmtt.fd
 File: t2bcmtt.fd 2001/08/11 v1.0a Computer Modern Cyrillic font definitions
 )
-LaTeX Font Info:    Font shape `T2B/cmtt/bx/n' in size <10> not available
-(Font)              Font shape `T2B/cmtt/m/n' tried instead on input line 34.
-
-Underfull \hbox (badness 10000) in paragraph at lines 56--56
-[]|\T2B/cmr/m/n/12 bool insert(std::string key, uint64_t
+Overfull \hbox (1.59436pt too wide) in paragraph at lines 15--15
+[]\T2B/cmtt/m/n/12 Программа компилируется с флагом -pg,что позволяет собирать профилирование
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 58--58
-[]|\T2B/cmr/m/n/12 std::pair<bool, uint64_t>
+Overfull \hbox (38.63531pt too wide) in paragraph at lines 15--15
+\T2B/cmtt/m/n/12 (g++ -O2 -pg main.cpp -o main_pg). Затем на заранее подготовленном наборе команд
+ []
+
+
+Overfull \hbox (32.46182pt too wide) in paragraph at lines 15--15
+\T2B/cmtt/m/n/12 выполняется запуск (./main_pg <test.txt >/dev/null),после чего gprof генерирует
+ []
+
+
+Overfull \hbox (32.46182pt too wide) in paragraph at lines 15--15
+\T2B/cmtt/m/n/12 отчјт (gprof main_pg gmon.out >report.txt). Анализируется flat profile (процент
+ []
+
+
+Overfull \hbox (38.63531pt too wide) in paragraph at lines 15--15
+\T2B/cmtt/m/n/12 времени в каждой функции) и call graph (вложенность вызовов,общее время с учјтом
+ []
+
+
+Overfull \hbox (1.59436pt too wide) in paragraph at lines 15--15
+\T2B/cmtt/m/n/12 потомков). Это позволяет точно локализовать самые затратные участки кода и
+ []
+
+
+Overfull \hbox (57.15579pt too wide) in paragraph at lines 15--15
+\T2B/cmtt/m/n/12 определить функции,требующие оптимизации. Ниже приведены тестовые файл и результаты
  []
 
 
 
 [3]
-Overfull \hbox (1.96837pt too wide) in paragraph at lines 83--83
-[]|\T2B/cmr/m/n/12 aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa...| 
+Overfull \hbox (476.95328pt too wide) in paragraph at lines 60--60
+[]\T2B/cmtt/m/n/12 5.00      0.18     0.01   403384    24.79   157.32  Treap::insert(std::__cxx11::basic_string<char,std::char_traits<char>,std::allocator<char>>,unsigned
+ []
+
+
+Overfull \hbox (427.56534pt too wide) in paragraph at lines 60--60
+[]\T2B/cmtt/m/n/12 5.00      0.19     0.01   299443    33.40   109.24  Treap::search(std::__cxx11::basic_string<char,std::char_traits<char>,std::allocator<char>>)[] 
+ []
+
+
+Overfull \hbox (63.32928pt too wide) in paragraph at lines 60--60
+[]\T2B/cmtt/m/n/12 0.00      0.20     0.00       13     0.00     0.00  std::ctype<char>::do_widen(char)
+ []
+
+
+Overfull \hbox (20.11484pt too wide) in paragraph at lines 62--62
+[]\T2B/cmtt/m/n/12 Call graph показывает вложенность вызовов и время,затраченное на каждый вызов
+ []
+
+
+Overfull \hbox (359.65692pt too wide) in paragraph at lines 102--102
+[]\T2B/cmtt/m/n/12 0.01    0.05  403384/403384      Treap::insert(std::__cxx11::basic_string<char,std::char_traits<char>,std::allocator<char>>,unsigned
+ []
+
+
+Overfull \hbox (310.26898pt too wide) in paragraph at lines 102--102
+[]\T2B/cmtt/m/n/12 0.01    0.02  299443/299443      Treap::search(std::__cxx11::basic_string<char,std::char_traits<char>,std::allocator<char>>)
+ []
+
+
+Overfull \hbox (310.26898pt too wide) in paragraph at lines 102--102
+[]\T2B/cmtt/m/n/12 0.02    0.00 1468012/9048982     Treap::search(std::__cxx11::basic_string<char,std::char_traits<char>,std::allocator<char>>)
+ []
+
+
+Overfull \hbox (359.65692pt too wide) in paragraph at lines 102--102
+[]\T2B/cmtt/m/n/12 0.05    0.00 3455342/9048982     Treap::insert(std::__cxx11::basic_string<char,std::char_traits<char>,std::allocator<char>>,unsigned
+ []
+
+
+Overfull \hbox (433.73883pt too wide) in paragraph at lines 102--102
+[]\T2B/cmtt/m/n/12 [3]     31.7    0.01    0.05  403384         Treap::insert(std::__cxx11::basic_string<char,std::char_traits<char>,std::allocator<char>>,unsigned
  []
 
 
 
-[4]) (./src/banchmark.tex)
+[4]
+Overfull \hbox (384.35089pt too wide) in paragraph at lines 102--102
+[]\T2B/cmtt/m/n/12 [4]     16.4    0.01    0.02  299443         Treap::search(std::__cxx11::basic_string<char,std::char_traits<char>,std::allocator<char>>)
+ []
 
-[5] (./src/thinks.tex) (./src/literature.tex
 
-[6])
+Overfull \hbox (20.11484pt too wide) in paragraph at lines 102--102
+[]\T2B/cmtt/m/n/12 [11]     0.0    0.00    0.00      13+11386   std::ctype<char>::do_widen(char)
+ []
 
-[7] (./report.aux)
+
+Overfull \hbox (13.94135pt too wide) in paragraph at lines 102--102
+[]\T2B/cmtt/m/n/12 0.00    0.00      13/13          std::ctype<char>::do_widen(char) const [11][] 
+ []
+
+
+Overfull \hbox (18.62207pt too wide) in paragraph at lines 106--106
+[]\T2B/cmtt/m/n/12 70% времени выполнения приходится на вспомогательную функцию frame_dummy 
+ []
+
+
+Overfull \hbox (24.79556pt too wide) in paragraph at lines 107--107
+[]\T2B/cmtt/m/n/12 Операции Treap::insert и Treap::search занимают по 5% времени,что говорит
+ []
+
+
+Overfull \hbox (12.44858pt too wide) in paragraph at lines 108--108
+[]\T2B/cmtt/m/n/12 При вызове функций вставки и поиска значительная часть времени тратится
+ []
+
+
+Overfull \hbox (12.44858pt too wide) in paragraph at lines 108--108
+\T2B/cmtt/m/n/12 на работу с frame_dummy,что может указывать на вспомогательные операции
+ []
+
+
+Overfull \hbox (63.32928pt too wide) in paragraph at lines 115--115
+[]\T2B/cmtt/m/n/12 Valgrind позволяет отслеживать утечки памяти и ошибки доступа. Программа запускается
+ []
+
+
+Overfull \hbox (88.02325pt too wide) in paragraph at lines 115--115
+\T2B/cmtt/m/n/12 под контролем Valgrind (valgrind --tool=memcheck --leak-check=full --show-leak-kinds=all
+ []
+
+
+Overfull \hbox (13.94135pt too wide) in paragraph at lines 115--115
+\T2B/cmtt/m/n/12 --track-origins=yes ./main_pg <large_test_data.txt >memcheck.out 2>&1),после
+ []
+
+
+Overfull \hbox (57.15579pt too wide) in paragraph at lines 115--115
+\T2B/cmtt/m/n/12 чего анализируется память (включая утечки и ошибки доступа). Valgrind предоставляет
+ []
+
+
+Overfull \hbox (13.94135pt too wide) in paragraph at lines 115--115
+\T2B/cmtt/m/n/12 подробный отчјт о каждом выделении и освобождении памяти,а также о возможных
+ []
+
+
+
+[5{/usr/local/texlive/2025/texmf-dist/fonts/enc/dvips/cm-super/cm-super-ts1.enc}]
+Overfull \hbox (32.46182pt too wide) in paragraph at lines 129--129
+[]\T2B/cmtt/m/n/12 Далее был использован massif для анализа кучи (valgrind --tool=massif ./main_pg
+ []
+
+
+Overfull \hbox (38.63531pt too wide) in paragraph at lines 129--129
+\T2B/cmtt/m/n/12 <large_test_data.txt >/dev/null). Затем -отрисовка в текстовом формате (ms_print
+ []
+
+
+Overfull \hbox (20.11484pt too wide) in paragraph at lines 154--154
+[]\T2B/cmtt/m/n/12 0 +----------------------------------------------------------------------->Gi[] 
+ []
+
+
+Overfull \hbox (7.76785pt too wide) in paragraph at lines 158--158
+[]\T2B/cmtt/m/n/12 Результаты анализа Memcheck показывают,что реализация декартового дерева не
+ []
+
+LaTeX Font Info:    Font shape `T2B/cmtt/bx/n' in size <12> not available
+(Font)              Font shape `T2B/cmtt/m/n' tried instead on input line 161.
+
+Overfull \hbox (30.96906pt too wide) in paragraph at lines 161--161
+[]\T2B/cmtt/m/n/12 Definitely lost: 0 bytes -отсутствуют явные утечки памяти,что подтверждает
+ []
+
+
+Overfull \hbox (30.96906pt too wide) in paragraph at lines 163--163
+[]\T2B/cmtt/m/n/12 Indirectly lost: 0 bytes -нет косвенных утечек,которые могли бы возникнуть
+ []
+
+
+
+[6]
+Overfull \hbox (61.83652pt too wide) in paragraph at lines 165--165
+[]\T2B/cmtt/m/n/12 Possibly lost: 0 bytes -отсутствуют возможные утечки,связанные с нестандартными
+ []
+
+
+Overfull \hbox (43.31604pt too wide) in paragraph at lines 167--167
+[]\T2B/cmtt/m/n/12 Still reachable: 130,080 bytes in 4 blocks -эти блоки не являются утечками,а
+ []
+
+
+Overfull \hbox (12.44858pt too wide) in paragraph at lines 167--167
+\T2B/cmtt/m/n/12 представляют собой память,которая освобождается системой при завершении
+ []
+
+
+Overfull \hbox (49.48953pt too wide) in paragraph at lines 167--167
+\T2B/cmtt/m/n/12 программы. Обычно это глобальные или статические объекты,а также кэшированные
+ []
+
+
+Overfull \hbox (18.62207pt too wide) in paragraph at lines 169--169
+[]\T2B/cmtt/m/n/12 Error summary: 0 errors -отсутствуют ошибки доступа к памяти,что говорит
+ []
+
+
+Overfull \hbox (7.76785pt too wide) in paragraph at lines 177--177
+[]\T2B/cmtt/m/n/12 График потребления памяти (heap profiling),полученный с помощью инструмента
+ []
+
+
+Overfull \hbox (18.62207pt too wide) in paragraph at lines 180--180
+[]\T2B/cmtt/m/n/12 Максимальное потребление памяти достигает примерно 5.611 MB,что является
+ []
+
+
+Overfull \hbox (6.27509pt too wide) in paragraph at lines 180--180
+\T2B/cmtt/m/n/12 достаточно эффективным для обработки большого объема данных (более 100
+ []
+
+
+Overfull \hbox (18.62207pt too wide) in paragraph at lines 182--182
+[]\T2B/cmtt/m/n/12 Характер графика с множественными пиками и спадами указывает на активное
+ []
+
+
+Overfull \hbox (55.66302pt too wide) in paragraph at lines 182--182
+\T2B/cmtt/m/n/12 выделение и освобождение памяти в процессе работы. Это соответствует поведению
+ []
+
+
+Overfull \hbox (49.48953pt too wide) in paragraph at lines 184--184
+[]\T2B/cmtt/m/n/12 Стабилизация памяти на определенном уровне к концу выполнения свидетельствует
+ []
+
+
+Overfull \hbox (30.96906pt too wide) in paragraph at lines 184--184
+\T2B/cmtt/m/n/12 о том,что декартово дерево не накапливает неиспользуемую память с течением
+ []
+
+
+Overfull \hbox (6.27509pt too wide) in paragraph at lines 186--186
+[]\T2B/cmtt/m/n/12 Разнообразие символов в графике (@,:,#) показывает различные источники
+ []
+
+
+Overfull \hbox (61.83652pt too wide) in paragraph at lines 186--186
+\T2B/cmtt/m/n/12 выделения памяти: сами узлы дерева,строковые ключи,и вспомогательные структуры. 
+ []
+
+
+
+[7]
+
+[8] (/usr/local/texlive/2025/texmf-dist/tex/latex/listings/lstlang1.sty
+File: lstlang1.sty 2024/09/23 1.10c listings language file
+)
+LaTeX Font Info:    Font shape `T2B/cmtt/bx/n' in size <10> not available
+(Font)              Font shape `T2B/cmtt/m/n' tried instead on input line 216.
+
+
+[9]
+
+[10]
+
+[11]
+
+[12]
+
+[13]
+
+[14])
+
+[15] (./src/banchmark.tex) (./src/thinks.tex
+Overfull \hbox (0.61267pt too wide) in paragraph at lines 12--13
+[]\T2B/cmr/m/n/12 Наибольшую до-лю вре-ме-ни вы-пол-не-ния (70%) за-ни-ма-ет вспо-мо-га-тель-ная функ-
+ []
+
+
+
+[16]
+Overfull \hbox (9.74254pt too wide) in paragraph at lines 51--52
+\T2B/cmr/m/n/12 Проведенное ис-сле-до-ва-ние по-ка-за-ло, что де-кар-то-во де-ре-во яв-ля-ет-ся под-хо-дя-щей струк-
+ []
+
+)
+
+[17] (./src/literature.tex)
+
+[18] (./report.aux)
  ***********
 LaTeX2e <2024-11-01> patch level 2
 L3 programming layer <2025-01-18>
  ***********
 Package rerunfilecheck Info: File `report.out' has not changed.
-(rerunfilecheck)             Checksum: 5990932239A137F126BA32BBEBE763B8;663.
+(rerunfilecheck)             Checksum: 1AA946F4DEB832FF4D051AA7CB7772E7;1528.
  ) 
 Here is how much of TeX's memory you used:
- 15311 strings out of 473190
- 232501 string characters out of 5715806
- 882431 words of memory out of 5000000
- 38294 multiletter control sequences out of 15000+600000
- 569756 words of font info for 64 fonts, out of 8000000 for 9000
+ 15722 strings out of 473190
+ 238360 string characters out of 5715806
+ 1036431 words of memory out of 5000000
+ 38401 multiletter control sequences out of 15000+600000
+ 570506 words of font info for 65 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 90i,11n,93p,1509b,1284s stack positions out of 10000i,1000n,20000p,200000b,200000s
-</usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi12.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmr12.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/cm-super/sfbx1200.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/cm-super/sfbx1440.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/cm-super/sfbx1728.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/cm-super/sfrm1000.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/cm-super/sfrm1200.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/cm-super/sfti1200.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/cm-super/sftt1000.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/cm-super/sftt1200.pfb>
-Output written on report.pdf (8 pages, 245254 bytes).
+ 90i,7n,93p,1032b,2171s stack positions out of 10000i,1000n,20000p,200000b,200000s
+</usr/local/texlive/2025/texmf-dist/fonts/type1/public/cm-super/sfbx1200.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/cm-super/sfbx1440.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/cm-super/sfbx1728.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/cm-super/sfrm1000.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/cm-super/sfrm1200.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/cm-super/sfti1200.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/cm-super/sftt1000.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/cm-super/sftt1200.pfb>
+Output written on report.pdf (19 pages, 269373 bytes).
 PDF statistics:
- 167 PDF objects out of 1000 (max. 8388607)
- 130 compressed objects within 2 object streams
- 42 named destinations out of 1000 (max. 500000)
- 41 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 559 PDF objects out of 1000 (max. 8388607)
+ 515 compressed objects within 6 object streams
+ 345 named destinations out of 1000 (max. 500000)
+ 65 words of extra memory for PDF output out of 10000 (max. 10000000)
 
