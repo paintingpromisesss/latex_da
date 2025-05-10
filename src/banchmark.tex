@@ -1,18 +1,21 @@
 \section{Тест производительности}
 
-\subsection{Условия тестирования}
 
-Тестирование производительности проводилось на 100'000'000 строках, с ключами от 0 до 65535 и значениями от 0 до $2^{64} - 1$.
-Время работы стандартной сортировки \texttt{std::stable\_sort} составило 47.5887 секунд, а время работы сортировки подсчётом --- 6.36868 секунд.
+Тестирование производилось на тексте длины 100\,000\,000 символов, алфавит — строчные латинские буквы. В текст был вставлен один вхождение паттерна случайной длины.
+
 \begin{alltt}
-discrete-labs git:(lab1) make test ARGS="./data/wide_range.txt output.txt"
-Testing std::stable_sort...
-Elapsed time: 47.5887 seconds
-Testing countSort...
-Elapsed time: 6.36868 seconds
+> make benchmark
+Текст длины: 100000000
+Паттерн: kkguflksojktukjjlwjgktajzzbpmasqzkdfyanbnidvgmkkthbibfaljlcgmwdfptzhuhbgmzhpsadsyailxprgwfaokjgxwgivwcnldcboirvaehmfwlvpnrpaxbewmffgeidnalffjwlwwhzrduhhbwcruomoofomvdjcyjawdayhibpymwkzfjkigujvrxuvewgxzkcoioknousvxtdwifkeoqcmdygxtjgscqyscawtrpomeuvxrfpdfsvdnipguflufegcqokohsadmxawayketzrcfedbmjwatbcfsjhlgfesjhprtkuimibabwgrsjdejbeymoahwkqawmmzbyiwiwuuhqoirvkcegcoiivtuwwmawytnboxyjnrdmdtnufuwtmtjctvmsumvtqhztvwetdwdjshoqfpfmqinvmpbssotyjtnrqhstmbdgmkvuskltnalhmgrljjichawfxxyhcntelwnpeeokihwkbyvueaorirplcmwdmsiuhcaativnveowalunlgofauzyqpcofxyrgghnbzzixbdmmrlpakzzmigzvppezvohhiogdeqdvwacubbsyyzwmqoilqudyqagubydxbqvvpipqcxtqhfgvkdbaedqhdivqfbconkpafxnjgaltbukmkcynoblkzrqvlkotlxyetfeustztgnplpozgsxlqgmvkrhscwantdqggnisdijowhlfhvsktgskuqtiggxldargdkdrbyeientaopesqolkgjhgddlyjrglxpitslzcvbibpqfvjxcakmywlbfifyobzhqqqvofzpfzcwctsngmhlipeoamtspqglkppsccpkamxrrihwpreerqmapvkscdjlamefzoobzksqmvvapssyspqzvwzylnjybdalqamrdwosbbbtbjyzjvrwmgcbdabkbbonwfbzhkwnwawgfvdtselkzijgpfxzogzwdvwlnonkjckqxmxkelux
+Паттерн вставлен в позицию: 9
+Z-функция нашла 1 вхождений за 1.11217 сек
+std::find нашёл 1 вхождений за 0.027966 сек
+Результаты совпадают.
 \end{alltt}
 
-Сортировка подсчётом выполнилась в 7.46 раз быстрее, чем стандартная сортировка. Это объясняется тем, что сортировка подсчётом \texttt{countSort} имеет линейную временную сложность $O(n + k)$, где $n$ — количество элементов, а $k$ — диапазон возможных значений ключей. В данном случае диапазон ключей ограничен (от 0 до 65535), что делает алгоритм особенно эффективным. При этом стандартная сортировка \texttt{std::stable\_sort}, обладающая временной сложностью $O(n \log n)$, требует больше времени для обработки больших объёмов данных и не учитывает специфику данных. Поэтому, такая разница в скорости является обоснованной и ожидаемой.
+Z-функция позволяет эффективно находить все вхождения образца в тексте за время $O(n + m)$, где $n$ — длина текста, $m$ — длина образца. В данном тесте алгоритм корректно и быстро находит единственное вхождение. 
+
+Однако в этом эксперименте стандартный поиск \texttt{std::find} оказался значительно быстрее Z-функции. Это связано с тем, что \texttt{std::find} в реализации стандартной библиотеки использует высокоэффективные низкоуровневые оптимизации и может быстро находить короткие подстроки или отдельные вхождения, особенно когда совпадений мало. Z-функция же всегда вычисляет значения для всей строки, независимо от числа вхождений, что приводит к большему количеству операций и большему времени работы на очень больших строках при малом числе совпадений. Таким образом, несмотря на асимптотическую эффективность, на практике для поиска одного вхождения или редких совпадений стандартные алгоритмы могут быть быстрее.
 
 \pagebreak
 
