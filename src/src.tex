@@ -1,61 +1,130 @@
 \section{Описание}
-Для поиска всех вхождений образца в тексте используется алгоритм Z-функции. Z-функция для строки $s$ вычисляет для каждой позиции $i$ длину наибольшего префикса строки $s$, совпадающего с подстрокой $s[i:]$. Для поиска образца в тексте строится строка $pattern + \$ + text$. Затем вычисляется Z-функция для этой строки. Если в позиции $i$ значение Z-функции равно длине образца, значит, в тексте с позиции $i - |pattern| - 1$ начинается вхождение образца.
+Для поиска всех вхождений образцов в тексте используется суффиксный массив. Суффиксный массив — это массив всех суффиксов строки, отсортированных в лексикографическом порядке. Для поиска образца выполняется бинарный поиск по суффиксному массиву, чтобы найти диапазон индексов, соответствующих вхождениям образца.
 
 \pagebreak
 
 \section{Исходный код}
 \begin{lstlisting}[language=C++]
+#include <iostream>
 #include <vector>
 #include <string>
-#include <iostream>
+#include <algorithm>
 
-std::vector<int> z_function(const std::string& s) {
-    int n = s.size();
-    std::vector<int> z(n, 0);
-    int l = 0, r = 0;
-    for (int i = 1; i < n; ++i) {
-        if (i <= r)
-            z[i] = std::min(r - i + 1, z[i - l]);
-        while (i + z[i] < n && s[z[i]] == s[i + z[i]])
-            ++z[i];
-        if (i + z[i] - 1 > r) {
-            l = i;
-            r = i + z[i] - 1;
-        }
+std::vector<int> build_suffix_array(const std::string &text)
+{
+    int n = text.size();
+    std::vector<int> suffix_array(n);
+
+    for (int i = 0; i < n; i++)
+    {
+        suffix_array[i] = i;
     }
-    return z;
+    std::sort(suffix_array.begin(), suffix_array.end(), [&text](int a, int b)
+              { return std::lexicographical_compare(text.begin() + a, text.end(), text.begin() + b, text.end()); });
+
+    return suffix_array;
 }
 
-int main() {
-    std::ios::sync_with_stdio(false);
+std::vector<int> find_indices(const std::vector<int> &suffix_array, const std::string &text, const std::string &pattern)
+{
+    std::vector<int> indices;
+    if (pattern.empty())
+        return indices;
+
+    int left = 0, right = suffix_array.size();
+    while (left < right)
+    {
+        int mid = (left + right) / 2;
+        int cmp = text.compare(suffix_array[mid], pattern.size(), pattern);
+        if (cmp < 0)
+        {
+            left = mid + 1;
+        }
+        else
+        {
+            right = mid;
+        }
+    }
+
+    int lower = left;
+
+    right = suffix_array.size();
+    while (left < right)
+    {
+        int mid = (left + right) / 2;
+        int cmp = text.compare(suffix_array[mid], pattern.size(), pattern);
+        if (cmp <= 0)
+        {
+            left = mid + 1;
+        }
+        else
+        {
+            right = mid;
+        }
+    }
+    int upper = left;
+
+    for (int i = lower; i < upper; i++)
+    {
+        indices.push_back(suffix_array[i] + 1);
+    }
+
+    std::sort(indices.begin(), indices.end());
+    return indices;
+}
+
+int main()
+{
+    std::ios_base::sync_with_stdio(false);
     std::cin.tie(nullptr);
 
-    std::string text, pattern;
-    std::cin >> text >> pattern;
+    std::string text;
+    std::getline(std::cin, text);
+    std::vector<int> suffix_array = build_suffix_array(text);
 
-    std::string concat = pattern + '$' + text;
-    std::vector<int> z = z_function(concat);
-    int pat_len = pattern.size();
+    std::string pattern;
+    int counter = 1;
 
-    for (int i = pat_len + 1; i < (int)z.size(); ++i) {
-        if (z[i] == pat_len) {
-            std::cout << (i - pat_len - 1) << "\n";
+    while (std::getline(std::cin, pattern))
+    {
+        if (pattern.empty())
+            continue;
+
+        std::vector<int> indices = find_indices(suffix_array, text, pattern);
+        if (!indices.empty())
+        {
+            std::cout << counter << ": ";
+            for (size_t i = 0; i < indices.size(); i++)
+            {
+                if (i > 0)
+                    std::cout << ", ";
+                std::cout << indices[i];
+            }
+            std::cout << "\n";
         }
+        counter++;
     }
     return 0;
 }
+
 \end{lstlisting}
 
 \pagebreak
 
 \section{Консоль}
 \begin{alltt}
+> make run
+rm -rf ./build/
+mkdir build
 g++ -o build/main main.cpp
 ./build/main 
-abacaba
-ab
-0
-4
+abcdabc
+abcd
+bcd
+bc
+1: 1
+2: 2
+3: 2, 6
 \end{alltt}
 \pagebreak
 

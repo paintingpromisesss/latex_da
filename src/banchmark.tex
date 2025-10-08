@@ -1,21 +1,18 @@
 \section{Тест производительности}
 
-
-Тестирование производилось на тексте длины 100\,000\,000 символов, алфавит — строчные латинские буквы. В текст был вставлен один вхождение паттерна случайной длины.
+Тестирование производилось на тексте длины 1\,000\,000 символов, алфавит — строчные латинские буквы. В текст были вставлены 10\,000 вхождений паттернов длины 28.
 
 \begin{alltt}
-> make benchmark
-Текст длины: 100000000
-Паттерн: kkguflksojktukjjlwjgktajzzbpmasqzkdfyanbnidvgmkkthbibfaljlcgmwdfptzhuhbgmzhpsadsyailxprgwfaokjgxwgivwcnldcboirvaehmfwlvpnrpaxbewmffgeidnalffjwlwwhzrduhhbwcruomoofomvdjcyjawdayhibpymwkzfjkigujvrxuvewgxzkcoioknousvxtdwifkeoqcmdygxtjgscqyscawtrpomeuvxrfpdfsvdnipguflufegcqokohsadmxawayketzrcfedbmjwatbcfsjhlgfesjhprtkuimibabwgrsjdejbeymoahwkqawmmzbyiwiwuuhqoirvkcegcoiivtuwwmawytnboxyjnrdmdtnufuwtmtjctvmsumvtqhztvwetdwdjshoqfpfmqinvmpbssotyjtnrqhstmbdgmkvuskltnalhmgrljjichawfxxyhcntelwnpeeokihwkbyvueaorirplcmwdmsiuhcaativnveowalunlgofauzyqpcofxyrgghnbzzixbdmmrlpakzzmigzvppezvohhiogdeqdvwacubbsyyzwmqoilqudyqagubydxbqvvpipqcxtqhfgvkdbaedqhdivqfbconkpafxnjgaltbukmkcynoblkzrqvlkotlxyetfeustztgnplpozgsxlqgmvkrhscwantdqggnisdijowhlfhvsktgskuqtiggxldargdkdrbyeientaopesqolkgjhgddlyjrglxpitslzcvbibpqfvjxcakmywlbfifyobzhqqqvofzpfzcwctsngmhlipeoamtspqglkppsccpkamxrrihwpreerqmapvkscdjlamefzoobzksqmvvapssyspqzvwzylnjybdalqamrdwosbbbtbjyzjvrwmgcbdabkbbonwfbzhkwnwawgfvdtselkzijgpfxzogzwdvwlnonkjckqxmxkelux
-Паттерн вставлен в позицию: 9
-Z-функция нашла 1 вхождений за 1.11217 сек
-std::find нашёл 1 вхождений за 0.027966 сек
-Результаты совпадают.
+> ./build/main --test 1000000 10000 28
+Тест: N=1000000 M=10000 PL=28
+Время построения (suffix array): 1.476040 с
+SUFFIX search: сумм время=0.010345 с, среднее=0.000001 с, найдено суммарно=10000
+STD::find search: сумм время=2.842627 с, среднее=0.000284 с, найдено суммарно=10000
 \end{alltt}
 
-Z-функция позволяет эффективно находить все вхождения образца в тексте за время $O(n + m)$, где $n$ — длина текста, $m$ — длина образца. В данном тесте алгоритм корректно и быстро находит единственное вхождение. 
+Суффиксный массив позволяет находить все вхождения образцов в тексте. Построение суффиксного массива выполняется за время $O(n^2 \log n)$, где $n$ — длина текста. Поиск одного образца выполняется за время $O(m \log n + k)$, где $m$ — длина образца, $k$ — количество найденных вхождений.
 
-Однако в этом эксперименте стандартный поиск \texttt{std::find} оказался значительно быстрее Z-функции. Это связано с тем, что \texttt{std::find} в реализации стандартной библиотеки использует высокоэффективные низкоуровневые оптимизации и может быстро находить короткие подстроки или отдельные вхождения, особенно когда совпадений мало. Z-функция же всегда вычисляет значения для всей строки, независимо от числа вхождений, что приводит к большему количеству операций и большему времени работы на очень больших строках при малом числе совпадений. Таким образом, несмотря на асимптотическую эффективность, на практике для поиска одного вхождения или редких совпадений стандартные алгоритмы могут быть быстрее.
+Результаты показывают, что суффиксный массив значительно быстрее стандартного поиска \texttt{std::find} при множественных запросах. Построение суффиксного массива заняло 1.476040 секунд, а поиск всех 10\,000 образцов — всего 0.010345 секунд. Для сравнения, \texttt{std::find} выполнил поиск за 2.842627 секунд. Таким образом, суффиксный массив оказывается более эффективным для задач с большим количеством запросов, но требует препроцессинг, что может стоить дорого.
 
 \pagebreak
 
