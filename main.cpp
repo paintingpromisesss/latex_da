@@ -1,68 +1,126 @@
+#include <unordered_map>
+#include <string>
 #include <vector>
 #include <iostream>
 
-const long long INF = 1e18;
-struct Edge
+bool mapContains(const std::unordered_map<std::string, int> &map, const std::string &key)
 {
-    int from, to;
-    long long weight;
-};
+    return map.find(key) != map.end();
+}
 
-long long BellmanFord(int n, int m, int start, int finish, const std::vector<Edge> &edges)
+bool listContains(const std::vector<std::string> &list, const int &key)
 {
+    return key >= 0 && key < list.size();
+}
 
-    std::vector<long long> dist(n + 1, INF);
-    dist[start] = 0;
-
-    for (int i = 0; i < n - 1; i++)
+std::vector<std::string> compressLZW(const std::string &input)
+{
+    std::unordered_map<std::string, int> compressMap;
+    std::vector<std::string> output;
+    for (int i = 0; i < 26; i++)
     {
-        bool changed = false;
-        std::vector<long long> prev_dist = dist;
-        for (const auto &edge : edges)
+        char ch = 'a' + i;
+        compressMap[std::string(1, ch)] = i;
+    }
+    compressMap["EOF"] = 26;
+
+    std::string current = "";
+    int nextCode = 27;
+    for (auto &c : input)
+    {
+        if (mapContains(compressMap, current + c))
         {
-            if (prev_dist[edge.from] != INF && prev_dist[edge.from] + edge.weight < dist[edge.to])
-            {
-                dist[edge.to] = prev_dist[edge.from] + edge.weight;
-                changed = true;
-            }
+            current += c;
         }
-        if (dist[finish] != INF && !changed)
+        else
+        {
+            output.push_back(std::to_string(compressMap[current]));
+            compressMap[current + c] = nextCode++;
+            current = std::string(1, c);
+        }
+    }
+
+    if (!current.empty())
+    {
+        output.push_back(std::to_string(compressMap[current]));
+    }
+    output.push_back("26");
+    return output;
+}
+
+std::vector<std::string> decompressLZW(const std::vector<int> &input)
+{
+    std::vector<std::string> decompressList;
+    std::vector<std::string> output;
+    for (int i = 0; i < 26; i++)
+    {
+        char ch = 'a' + i;
+        decompressList.push_back(std::string(1, ch));
+    }
+    decompressList.push_back("EOF");
+
+    std::string previous = "";
+
+    for (auto &code : input)
+    {
+        if (code == 26)
         {
             break;
         }
+        if (listContains(decompressList, code))
+        {
+            std::string current = decompressList[code];
+            output.push_back(current);
+            if (!previous.empty())
+            {
+                decompressList.push_back(previous + current[0]);
+            }
+            previous = current;
+        }
+        else
+        {
+            std::string current = previous + previous[0];
+            output.push_back(current);
+            decompressList.push_back(current);
+            previous = current;
+        }
     }
 
-    if (dist[finish] == INF)
-    {
-        return -1;
-    }
-    else
-    {
-        return dist[finish];
-    }
+    return output;
 }
 
 int main()
 {
-    int n, m, start, finish;
-    std::cin >> n >> m >> start >> finish;
-
-    std::vector<Edge> edges;
-    for (int i = 0; i < m; i++)
+    std::string type;
+    std::cin >> type;
+    if (type == "compress")
     {
-        int u, v;
-        long long w;
-        std::cin >> u >> v >> w;
-        edges.push_back({u, v, w});
+        std::string input;
+        std::cin >> input;
+        std::vector<std::string> compressed = compressLZW(input);
+        for (const auto &code : compressed)
+        {
+            if (code != "26")
+                std::cout << code << " ";
+            else
+                std::cout << code;
+        }
     }
-
-    long long result = BellmanFord(n, m, start, finish, edges);
-    if (result == -1)
+    else if (type == "decompress")
     {
-        std::cout << "No solution" << std::endl;
+        std::vector<int> codes;
+        int inputCode;
+        while (std::cin >> inputCode)
+        {
+            codes.push_back(inputCode);
+            if (inputCode == 26)
+                break;
+        }
+        std::vector<std::string> decompressed = decompressLZW(codes);
+        for (const auto &str : decompressed)
+        {
+            std::cout << str;
+        }
     }
-    else
-    {
-        std::cout << result << std::endl;
-    }
+    return 0;
 }

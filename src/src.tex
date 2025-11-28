@@ -1,79 +1,229 @@
-\section{Описание}
-Для нахождения кратчайшего пути в графе с возможными отрицательными весами ребер используется алгоритм Беллмана-Форда. Этот алгоритм работает за время $O(n \cdot m)$, где $n$ — количество вершин, а $m$ — количество ребер.
+\section{Описание алгоритма}
 
-Алгоритм основан на методе динамического программирования. Мы итеративно улучшаем оценки кратчайших путей от стартовой вершины до всех остальных. На каждой итерации мы рассматриваем все ребра графа $(u, v)$ с весом $w$ и пытаемся улучшить путь до вершины $v$, проходя через $u$: если $dist[v] > dist[u] + w$, то обновляем $dist[v] = dist[u] + w$. Этот процесс повторяется $n-1$ раз. Если после $n-1$ итераций можно еще улучшить какой-то путь, то в графе присутствует цикл отрицательного веса (но по условию задачи таких циклов нет, поэтому исходный код не проверяет отрицательный цикл).
+\textbf{Алгоритм LZW (Lempel–Ziv–Welch) для сжатия и восстановления текста:}
+
+\begin{itemize}
+  \item \textbf{Инициализация словаря:}
+    \begin{itemize}
+      \item Каждой букве латинского алфавита (\texttt{a}--\texttt{z}) присваивается код от 0 до 25.
+      \item Специальный символ \texttt{EOF} получает код 26.
+    \end{itemize}
+
+  \item \textbf{Сжатие (compress):}
+    \begin{itemize}
+      \item Инициализируется пустая строка \texttt{current} (текущий префикс).
+      \item Для каждого символа \texttt{c} из входной строки:
+        \begin{itemize}
+          \item Если строка \texttt{current + c} уже есть в словаре, то \texttt{current} обновляется (\texttt{current += c}).
+          \item Если такой строки нет:
+            \begin{enumerate}
+              \item В вектор \texttt{output} добавляется код, соответствующий строке \texttt{current}.
+              \item В словарь добавляется новая строка \texttt{current + c}.
+              \item \texttt{current} сбрасывается и становится равным символу \texttt{c}.
+            \end{enumerate}
+        \end{itemize}
+      \item После обработки всех символов в \texttt{output} добавляется код оставшейся строки \texttt{current} и код \texttt{EOF}.
+    \end{itemize}
+
+  \item \textbf{Восстановление (decompress):}
+    \begin{itemize}
+      \item Первый код считывается, декодируется в символ и сохраняется в переменную \texttt{previous}. Он сразу добавляется в вывод.
+      \item Для каждого следующего считанного кода:
+        \begin{itemize}
+          \item \textbf{Случай 1 (Код есть в словаре):}
+            \begin{itemize}
+               \item Извлекаем строку \texttt{current}, соответствующую коду.
+               \item Добавляем \texttt{current} к результату.
+               \item Добавляем в словарь новую строку: \texttt{previous} + \textit{первый символ} \texttt{current}.
+            \end{itemize}
+          \item \textbf{Случай 2 (Кода нет в словаре):}
+            \begin{itemize}
+               \item Формируем \texttt{current} как \texttt{previous} + \textit{первый символ} \texttt{previous}.
+               \item Добавляем \texttt{current} к результату и в словарь.
+            \end{itemize}
+          \item В конце шага обновляем \texttt{previous = current}.
+        \end{itemize}
+      \item Процесс завершается при встрече кода \texttt{EOF}.
+    \end{itemize}
+\end{itemize}
 
 \pagebreak
+\textbf{Преимущества алгоритма:}
+\begin{itemize}
+  \item Эффективное сжатие повторяющихся подстрок
+  \item Простота реализации
+  \item Универсальность для текстовых данных
+\end{itemize}
+
+\textbf{Оценка сложности алгоритма:}
+\begin{itemize}
+  \item \textbf{Сжатие (Compress):} $O(N)$
+    \begin{itemize}
+      \item Где $N$ — длина входного текста.
+      \item Обход текста происходит один раз. Операции с хеш-таблицей выполняются за $O(L)$, где $L$ - длина текущей подстроки. Сумма длин всех обработанных подстрок равна $N$.
+    \end{itemize}
+  
+  \item \textbf{Восстановление (Decompress):} $O(N)$
+    \begin{itemize}
+      \item Где $N$ — длина итогового (восстановленного) текста.
+      \item Доступ к вектору по индексу выполняется за $O(1)$, но копирование строки занимает время, пропорциональное её длине. Т.к. сумма длин всех выведенных символов равнва $N$, то сложность линейна.
+    \end{itemize}
+
+  \item \textbf{По памяти:} $O(S_{dict})$
+    \begin{itemize}
+      \item Где $S_{dict}$ - суммарная длина всех строк, хранящихся в словаре.
+      \item В данной реализации через \texttt{std::string} каждая запись в словаре хранит полную копию построки.
+      \item \textit{Оптимизация:} Память можно сократить до $O(M)$, где $M$ - количество кодов в словаре, если использовать TRIE.
+    \end{itemize}
+\end{itemize}
+
+\pagebreak
+
+
 \section{Исходный код}
+
 \begin{lstlisting}[language=C++]
+#include <unordered_map>
+#include <string>
 #include <vector>
 #include <iostream>
 
-const long long INF = 1e18;
-struct Edge
+bool mapContains(const std::unordered_map<std::string, int> &map, const std::string &key)
 {
-    int from, to;
-    long long weight;
-};
+    return map.find(key) != map.end();
+}
 
-long long BellmanFord(int n, int m, int start, int finish, const std::vector<Edge> &edges)
+bool listContains(const std::vector<std::string> &list, const int &key)
 {
+    return key >= 0 && key < list.size();
+}
 
-    std::vector<long long> dist(n + 1, INF);
-    dist[start] = 0;
-
-    for (int i = 0; i < n - 1; i++)
+std::vector<std::string> compressLZW(const std::string &input)
+{
+    std::unordered_map<std::string, int> compressMap;
+    std::vector<std::string> output;
+    for (int i = 0; i < 26; i++)
     {
-        bool changed = false;
-        std::vector<long long> prev_dist = dist;
-        for (const auto &edge : edges)
+        char ch = 'a' + i;
+        compressMap[std::string(1, ch)] = i;
+    }
+    compressMap["EOF"] = 26;
+
+    std::string current = "";
+    int nextCode = 27;
+    for (auto &c : input)
+    {
+        if (mapContains(compressMap, current + c))
         {
-            if (prev_dist[edge.from] != INF && prev_dist[edge.from] + edge.weight < dist[edge.to])
-            {
-                dist[edge.to] = prev_dist[edge.from] + edge.weight;
-                changed = true;
-            }
+            current += c;
         }
-        if (dist[finish] != INF && !changed)
+        else
+        {
+            output.push_back(std::to_string(compressMap[current]));
+            compressMap[current + c] = nextCode++;
+            current = std::string(1, c);
+        }
+    }
+
+    if (!current.empty())
+    {
+        output.push_back(std::to_string(compressMap[current]));
+    }
+    output.push_back("26");
+    return output;
+}
+
+std::vector<std::string> decompressLZW(const std::vector<int> &input)
+{
+    std::vector<std::string> decompressList;
+    std::vector<std::string> output;
+    for (int i = 0; i < 26; i++)
+    {
+        char ch = 'a' + i;
+        decompressList.push_back(std::string(1, ch));
+    }
+    decompressList.push_back("EOF");
+
+    std::string previous = "";
+
+    for (auto &code : input)
+    {
+        if (code == 26)
         {
             break;
         }
+        if (listContains(decompressList, code))
+        {
+            std::string current = decompressList[code];
+            output.push_back(current);
+            if (!previous.empty())
+            {
+                decompressList.push_back(previous + current[0]);
+            }
+            previous = current;
+        }
+        else
+        {
+            std::string current = previous + previous[0];
+            output.push_back(current);
+            decompressList.push_back(current);
+            previous = current;
+        }
     }
 
-    if (dist[finish] == INF)
-    {
-        return -1;
-    }
-    else
-    {
-        return dist[finish];
-    }
+    return output;
 }
 
 int main()
 {
-    int n, m, start, finish;
-    std::cin >> n >> m >> start >> finish;
-
-    std::vector<Edge> edges;
-    for (int i = 0; i < m; i++)
+    std::string type;
+    std::cin >> type;
+    if (type == "compress")
     {
-        int u, v;
-        long long w;
-        std::cin >> u >> v >> w;
-        edges.push_back({u, v, w});
+        std::string input;
+        std::cin >> input;
+        std::vector<std::string> compressed = compressLZW(input);
+        for (const auto &code : compressed)
+        {
+            if (code != "26")
+                std::cout << code << " ";
+            else
+                std::cout << code;
+        }
     }
-
-    long long result = BellmanFord(n, m, start, finish, edges);
-    if (result == -1)
+    else if (type == "decompress")
     {
-        std::cout << "No solution" << std::endl;
+        std::vector<int> codes;
+        int inputCode;
+        while (std::cin >> inputCode)
+        {
+            codes.push_back(inputCode);
+            if (inputCode == 26)
+                break;
+        }
+        std::vector<std::string> decompressed = decompressLZW(codes);
+        for (const auto &str : decompressed)
+        {
+            std::cout << str;
+        }
     }
-    else
-    {
-        std::cout << result << std::endl;
-    }
+    return 0;
 }
 \end{lstlisting}
+
 \pagebreak
 
+\section{Консоль}
+
+\begin{alltt}
+make run
+compress
+abracadabra
+0 1 17 0 2 0 3 27 29 26                                                                                                                                                           
+
+make run
+decompress
+0 1 17 0 2 0 3 27 29 26
+abracadabra
+\end{alltt}
+\pagebreak
